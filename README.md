@@ -30,7 +30,7 @@ The shop signs in through a dedicated retail workspace. Owner, manager and cashi
 
 ![Retail POS system architecture — local shop, provider service and planned AWS design](images/system-architecture.png)
 
-The diagram distinguishes the tested local infrastructure from the proposed cloud deployment. The licence and activation arrow represents a logical authorization exchange, not continuous sales synchronization.
+The diagram distinguishes the tested local infrastructure from the proposed cloud deployment. The central arrows represent logical authorization and service exchanges, not continuous sales synchronization. Monitoring and cloud distribution are deployment design elements, not live hosted services.
 
 | Layer | Implementation |
 | --- | --- |
@@ -40,6 +40,12 @@ The diagram distinguishes the tested local infrastructure from the proposed clou
 | Commercial infrastructure design | AWS CloudFormation configuration; not deployed |
 
 The Client keeps shop business data locally. A separate provider service handles the commercial relationship and signed installation authorizations. The local-first model supports operation during temporary loss of connectivity within valid licence rules. The final commercial offline policy is not approved yet.
+
+## Customer and provider workflow
+
+![Retail POS customer and provider workflow](images/customer-provider-workflow.png)
+
+The provider prepares shop onboarding. After installation registration, signed activation and licence credentials authorize the shop; the owner sets private credentials and manages staff access. Daily retail operations remain local within valid licence rules. Support, renewals and release management belong to the separate provider console. The commercial distribution and offline policy remain subject to release acceptance.
 
 ### Engineering decisions
 
