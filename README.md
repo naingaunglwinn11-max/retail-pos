@@ -28,6 +28,10 @@ The shop signs in through a dedicated retail workspace. Owner, manager and cashi
 
 ## System architecture
 
+![Retail POS system architecture — local shop, provider service and planned AWS design](images/system-architecture.png)
+
+The diagram distinguishes the tested local infrastructure from the proposed cloud deployment. The licence and activation arrow represents a logical authorization exchange, not continuous sales synchronization.
+
 | Layer | Implementation |
 | --- | --- |
 | Shop client | Python, browser-based HTML/CSS/JavaScript interface, local SQLite |
