@@ -1,4 +1,4 @@
-# Retail POS 2.0
+# Retail POS
 
 ![Retail POS 2.0 — actual application screenshots](images/cover.png)
 
