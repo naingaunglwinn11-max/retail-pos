@@ -57,14 +57,33 @@ The provider prepares shop onboarding. After installation registration, signed a
 
 ## Verification and release status
 
-| Evidence | December 2026 engineering baseline |
+**Local engineering acceptance passed — 20 December 2026. Commercial release remains pending.**
+
+| Evidence | Verified local results |
 | --- | --- |
-| Client backend | 444 tests passed in the recorded baseline |
-| Provider Admin backend | 85 tests passed |
-| Browser acceptance | 26 Client suites and 3 Admin suites passed |
-| Infrastructure | Local PostgreSQL, HTTPS, recovery and restart rehearsals passed |
-| Security | Latest fresh scan: 0 critical and 71 high-severity image findings; remediation remains open |
-| Distribution | macOS local rehearsal; commercial signing, Windows and physical printer verification pending |
+| Client backend | 444/444 tests passed |
+| Provider Admin backend | 85/85 tests passed |
+| Connected Client–Provider workflow | 60/60 checks passed, including licence renewal and replay rejection |
+| Browser acceptance | 26 Client and 3 Admin test programs passed; three target landscape resolutions reviewed |
+| Infrastructure and security controls | 54/54 TLS stack, 56/56 device transfer, 16/16 database privilege and 34/34 offline continuity checks passed |
+| Distribution | Private macOS Apple Silicon package and rollback rehearsed; commercial signing, Windows and physical printer acceptance pending |
+
+### Container security verification
+
+The final Admin, PostgreSQL and Nginx images were scanned with Trivy using the same refreshed advisory database as the original images. Counts represent package/advisory occurrences, not unique CVEs.
+
+| Severity | Original images | Final candidate images |
+| --- | ---: | ---: |
+| Critical | 0 | 0 |
+| High | 71 | 0 |
+| Medium | 118 | 26 |
+| Low | 96 | 13 |
+| Unknown | 12 | 4 |
+| **Total** | **297** | **43** |
+
+The tested container images showed a **100% reduction in reported High findings** and an **85.5% reduction in total findings**, with no new findings in the same-database comparison. The local review also exercised provider HTTPS signing, authentication, MFA, licence renewal, replay rejection, recovery and access-control boundaries. Test suites overlap and their counts are not additive.
+
+These are point-in-time results for the tested images and local test environments, not a claim that the entire application is vulnerability-free. Lower-severity and unclassified findings, native-runtime advisory review, production signing, hardware acceptance and commercial policy decisions remain separate release gates.
 
 Tests were conducted with synthetic fixtures and temporary local services. The cover is a composition of real application captures; individual screenshots show synthetic data and development builds. The software is an engineering preview, not an approved commercial release or live hosted service. AWS deployment has not been authorized.
 
